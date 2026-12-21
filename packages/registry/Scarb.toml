@@ -1,0 +1,22 @@
+[package]
+name = "zkpassport_registry"
+version.workspace = true
+edition.workspace = true
+cairo-version.workspace = true
+
+[dependencies]
+starknet.workspace = true
+
+[dev-dependencies]
+snforge_std.workspace = true
+assert_macros.workspace = true
+
+[lib]
+
+[[target.starknet-contract]]
+sierra = true
+casm = true
+
+[tool]
+fmt.workspace = true
+snforge.workspace = true
