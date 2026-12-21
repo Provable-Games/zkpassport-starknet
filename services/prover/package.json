@@ -1,0 +1,27 @@
+{
+  "name": "@provable-games/zkpassport-starknet-prover",
+  "version": "0.1.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "description": "Wraps zkPassport's fast-mode subproofs into an outer_count_N proof that the Starknet PolicyEvaluator verifies",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node --import tsx src/server.ts",
+    "prove-file": "node --import tsx src/cli.ts",
+    "test": "node --import tsx --test test/*.test.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@zkpassport/registry": "0.17.0",
+    "@zkpassport/utils": "0.42.0",
+    "garaga": "2.0.0",
+    "tsx": "4.23.16"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.8",
+    "typescript": "5.9.3"
+  }
+}

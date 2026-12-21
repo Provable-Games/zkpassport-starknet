@@ -959,12 +959,63 @@ class FixtureGenerator {
       ["acct0_mainnet", "0x04a1b2c3d4e5f60718293a4b5c6d7e8f90a1b2c3d4e5f60718293a4b5c6d7e8f", "SN_MAIN", ""],
     ]
     const meta: any = { now: this.nowTimestamp, oprfPkHash, ageCommitment: `0x${age.paramCommitment!.toString(16)}`, cases: {} }
+    // FAST_DUMP=1 also writes what zkPassport's SDK hands the requester in `fast` mode (one
+    // request per case for services/prover) and a local circuit set for its LocalSource.
+    // FAST_ONLY=1 skips the outer proofs.
+    const fastDump = process.env.FAST_DUMP === "1" || process.env.FAST_ONLY === "1"
+    const names = [
+      `sig_check_dsc_tbs_${this.MAX_TBS_LENGTH}_rsa_pkcs_4096_sha512`,
+      `sig_check_id_data_tbs_${this.MAX_TBS_LENGTH}_rsa_pkcs_2048_sha256`,
+      "data_check_integrity_sa_sha256_dg_sha256",
+      "compare_age",
+      "bind",
+    ]
+    const toProofResult = (sp: SubproofData, i: number) => ({
+      name: names[i],
+      version: "0.23.0",
+      vkeyHash: sp.vkeyHash,
+      index: i,
+      total: names.length,
+      proof: [...sp.publicInputs, ...sp.proof]
+        .map((x) => x.replace(/^0x/, "").padStart(64, "0"))
+        .join(""),
+    })
     for (const [name, addr, chain, custom] of cases) {
       ;(this as any).bindAddress = addr
       ;(this as any).bindChain = chain
       ;(this as any).bindCustom = custom
       const { subproof: b } = await this.generateSaltedBindProof(oprfProof, nullifierSecret)
       const data = [this.subproofs.get(0)!, this.subproofs.get(1)!, this.subproofs.get(2)!, age, b]
+      if (fastDump) {
+        const fastDir = path.join(out, "fast")
+        const circuitsDir = path.join(fastDir, "circuits")
+        fs.mkdirSync(circuitsDir, { recursive: true })
+        fs.writeFileSync(
+          path.join(fastDir, `${name}.json`),
+          JSON.stringify({ wallet: addr, customData: custom, proofs: data.map(toProofResult) }),
+        )
+        const { calculateCircuitRoot } = await import("@zkpassport/utils")
+        const hashes = [...new Set(data.map((s) => s.vkeyHash))]
+        const manifest = {
+          version: "0.23.0",
+          root: await calculateCircuitRoot({ hashes }),
+          circuits: Object.fromEntries(data.map((s, i) => [names[i], { hash: s.vkeyHash, size: 1 }])),
+        }
+        fs.writeFileSync(path.join(circuitsDir, "manifest.json"), JSON.stringify(manifest, null, 2))
+        data.forEach((s, i) => {
+          const vkey = Buffer.from(s.vkey.map((f) => f.replace(/^0x/, "").padStart(64, "0")).join(""), "hex")
+          fs.writeFileSync(
+            path.join(circuitsDir, `${names[i]}.json`),
+            JSON.stringify({ vkey: vkey.toString("base64"), vkey_hash: s.vkeyHash }),
+          )
+        })
+        fs.copyFileSync(
+          path.join(__dirname, "..", "..", "..", "target", "outer_count_5.json"),
+          path.join(circuitsDir, "outer_count_5.json"),
+        )
+        meta.cases[name] = { addr, chain, custom, bindCommitment: `0x${b.paramCommitment!.toString(16)}` }
+        if (process.env.FAST_ONLY === "1") continue
+      }
       const t0 = Date.now()
       const p = await this.generateOuterProof(data, "outer_count_5", "outer_count_5", oprfPkHash, false)
       const dir = path.join(out, name)
