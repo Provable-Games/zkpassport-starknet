@@ -5,6 +5,7 @@ name = "zkpassport_verifier_outer5"
 version.workspace = true
 edition.workspace = true
 cairo-version.workspace = true
+license = "MIT"
 
 [dependencies]
 garaga = { git = "https://github.com/keep-starknet-strange/garaga.git", tag = "v2.0.0" }

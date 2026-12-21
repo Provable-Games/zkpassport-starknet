@@ -1,3 +1,7 @@
+// SPDX-License-Identifier: Apache-2.0
+// Ported from ZKPassport's code (Copyright © 2026 ZKPassport, Apache-2.0) and changed for
+// Starknet. See NOTICE.
+
 //! Port of ZKPassportCredentials.nullifierType.t.sol: the 1 of its 14 tests that checks the
 //! ledger (the stored `enforce_uniqueness` flag). The other 13 test PolicyEvaluatorV2's
 //! nullifier-type rules and are skipped: test_evaluator_exposes_its_unique_identifier_type,

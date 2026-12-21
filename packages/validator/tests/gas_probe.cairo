@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: Apache-2.0
+
 //! Gas benchmarks: compare a probe with `probe_setup_only` / `probe_setup_with_len` to get the
 //! cost of one step (snforge reports totals per test).
 

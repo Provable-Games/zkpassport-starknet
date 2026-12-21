@@ -1,3 +1,7 @@
+// SPDX-License-Identifier: Apache-2.0
+// Ported from ZKPassport's code (Copyright © 2026 ZKPassport, Apache-2.0) and changed for
+// Starknet. See NOTICE.
+
 //! Pure functions behind `ZKPassportCredentials`: policy ids, policy scopes, credential expiry.
 //!
 //! Kept free of storage and syscalls so they can be unit-tested and fuzzed on their own.

@@ -1,3 +1,7 @@
+// SPDX-License-Identifier: Apache-2.0
+// Ported from ZKPassport's code (Copyright © 2026 ZKPassport, Apache-2.0) and changed for
+// Starknet. See NOTICE.
+
 //! Port of ZKPassportCredentials.evaluator.t.sol: 15 of its 18 tests, same order and names in
 //! snake_case. Its two Solidity contracts become the two sections below.
 //!

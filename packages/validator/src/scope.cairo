@@ -1,3 +1,7 @@
+// SPDX-License-Identifier: Apache-2.0
+// Ported from ZKPassport's code (Copyright © 2026 ZKPassport, Apache-2.0) and changed for
+// Starknet. See NOTICE.
+
 use core::sha256::compute_sha256_byte_array;
 
 /// zkPassport's scope hash: the first 31 bytes of sha256(value) as a big-endian integer,

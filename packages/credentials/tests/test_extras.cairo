@@ -1,3 +1,7 @@
+// SPDX-License-Identifier: Apache-2.0
+// Ported from ZKPassport's code (Copyright © 2026 ZKPassport, Apache-2.0) and changed for
+// Starknet. See NOTICE.
+
 //! Added tests, not in the Solidity suite: constructor, ERC-1155/SRC5 surface, storage packing
 //! seen through the contract, and the raw-balance invariant the port relies on.
 

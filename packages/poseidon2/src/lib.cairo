@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: Apache-2.0
+
 //! Poseidon2 over the BN254 scalar field, matching Noir's `poseidon::poseidon2::Poseidon2::hash`
 //! and `@zkpassport/poseidon2`'s `poseidon2HashAsync`. zkPassport's standard (non-EVM) circuits
 //! commit to their parameters with this hash, so a Cairo verifier needs it to check those

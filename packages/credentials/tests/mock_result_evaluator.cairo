@@ -1,3 +1,7 @@
+// SPDX-License-Identifier: Apache-2.0
+// Ported from ZKPassport's code (Copyright © 2026 ZKPassport, Apache-2.0) and changed for
+// Starknet. See NOTICE.
+
 //! Port of onchain-credentials/contracts/test/mocks/MockResultEvaluator.sol: an evaluator that
 //! ignores the proof and returns a preconfigured result, used to test that the ledger enforces
 //! its own invariants against any evaluator's result.

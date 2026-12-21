@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: Apache-2.0
+
 use zkpassport_validator::scope::scope_hash;
 use crate::helpers::{calldata, public_inputs};
 

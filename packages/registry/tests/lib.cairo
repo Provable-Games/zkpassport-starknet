@@ -1,3 +1,7 @@
+// SPDX-License-Identifier: Apache-2.0
+// Ported from ZKPassport's code (Copyright © 2026 ZKPassport, Apache-2.0) and changed for
+// Starknet. See NOTICE.
+
 //! snforge port of ZKPassport's Foundry suite for the EVM registry
 //! (registry-contracts/test/RegistryInstance.t.sol and RootRegistry.t.sol).
 //!

@@ -1,3 +1,7 @@
+// SPDX-License-Identifier: Apache-2.0
+// Ported from ZKPassport's code (Copyright © 2026 ZKPassport, Apache-2.0) and changed for
+// Starknet. See NOTICE.
+
 //! Port of onchain-credentials/contracts/test/mocks/MockEvaluatorV1_2.sol: a schema-1 evaluator
 //! with a deliberately different requirements layout (one Serde-encoded u256 `min_age`, the
 //! Cairo form of `abi.encode(uint256 minAge)`) and its own root verifier. Used to test that

@@ -1,3 +1,7 @@
+// SPDX-License-Identifier: Apache-2.0
+// Ported from ZKPassport's code (Copyright © 2026 ZKPassport, Apache-2.0) and changed for
+// Starknet. See NOTICE.
+
 //! Port of ZKPassportCredentials.fuzz.t.sol (4 fuzz tests, same names in snake_case), as
 //! snforge fuzz tests. `bound(x, lo, hi)` becomes `lo + x % (hi - lo + 1)`; `vm.assume` becomes
 //! an early return.

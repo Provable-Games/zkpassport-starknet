@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: Apache-2.0
+
 //! Fixtures: three outer_count_5 ZK proofs from the same test passport (zkPassport's test
 //! helper, fast-mode subproofs with a salted nullifier from a mock OPRF key, our outer proof),
 //! made by `scripts/fixtures/policy-age-bind.ts`. Each carries a `compare_age` proof (18 or

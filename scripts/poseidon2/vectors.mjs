@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: Apache-2.0
+
 import { RC4, MAT_DIAG4_M_1 } from "@zkpassport/poseidon2/dist/esm/bn254/constants.js";
 import { poseidon2HashAsync } from "@zkpassport/poseidon2";
 import { formatBoundData, getBindParameterCommitment } from "@zkpassport/utils";

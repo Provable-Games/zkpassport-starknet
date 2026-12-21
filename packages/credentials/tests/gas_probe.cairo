@@ -1,3 +1,7 @@
+// SPDX-License-Identifier: Apache-2.0
+// Ported from ZKPassport's code (Copyright © 2026 ZKPassport, Apache-2.0) and changed for
+// Starknet. See NOTICE.
+
 //! Gas benchmarks for `issue`. snforge reports totals per test, so compare a probe with its
 //! `probe_setup_*` baseline to get the cost of the step.
 //!

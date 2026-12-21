@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: Apache-2.0
+
 //! Records Starknet accounts as unique humans from zkPassport proofs.
 //!
 //! The player's phone makes zkPassport's subproofs ("fast" mode); our prover wraps them in an

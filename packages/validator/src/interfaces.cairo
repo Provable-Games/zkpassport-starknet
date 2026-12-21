@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: Apache-2.0
+
 use starknet::ContractAddress;
 
 /// The verifier Garaga generates for an UltraKeccakZKHonk verification key. It returns the

@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: Apache-2.0
+
 import { getPoseidon2BN254 } from "@zkpassport/poseidon2/dist/esm/bn254/instance.js";
 const P = getPoseidon2BN254(); const F = P.primeField;
 let s = [0n, 0n, 0n, 19n << 64n];

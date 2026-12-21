@@ -1,3 +1,7 @@
+// SPDX-License-Identifier: Apache-2.0
+// Ported from ZKPassport's code (Copyright © 2026 ZKPassport, Apache-2.0) and changed for
+// Starknet. See NOTICE.
+
 //! `PolicyEvaluatorV2` for Starknet. The EVM evaluator hands the proof to zkPassport's
 //! `RootVerifier` and reads the results through its helper; here the same checks are made in
 //! one contract, with a Garaga verifier per `outer_count_N` circuit:

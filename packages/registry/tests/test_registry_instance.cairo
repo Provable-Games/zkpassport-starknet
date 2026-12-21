@@ -1,3 +1,7 @@
+// SPDX-License-Identifier: Apache-2.0
+// Ported from ZKPassport's code (Copyright © 2026 ZKPassport, Apache-2.0) and changed for
+// Starknet. See NOTICE.
+
 //! Port of registry-contracts/test/RegistryInstance.t.sol (54 tests, same order and names in
 //! snake_case), followed by tests the Solidity suite does not have: `batch_update_roots` and the
 //! two intentional differences from the EVM contract.

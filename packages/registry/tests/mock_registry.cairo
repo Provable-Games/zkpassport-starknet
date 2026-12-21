@@ -1,3 +1,7 @@
+// SPDX-License-Identifier: Apache-2.0
+// Ported from ZKPassport's code (Copyright © 2026 ZKPassport, Apache-2.0) and changed for
+// Starknet. See NOTICE.
+
 //! Port of registry-contracts/test/MockRegistry.sol: an `IRegistryInstance` whose
 //! `is_root_valid` returns a flag set at deployment (and changeable by anyone).
 

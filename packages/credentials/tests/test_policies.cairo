@@ -1,3 +1,7 @@
+// SPDX-License-Identifier: Apache-2.0
+// Ported from ZKPassport's code (Copyright © 2026 ZKPassport, Apache-2.0) and changed for
+// Starknet. See NOTICE.
+
 //! Port of ZKPassportCredentials.policies.t.sol: 28 of its 33 tests, same order and names in
 //! snake_case. Skipped as PolicyEvaluatorV2 schema validation (sanctions-mode enum, face match,
 //! nationality lists): test_create_policy_rejects_out_of_range_sanctions_mode,

@@ -1,3 +1,7 @@
+// SPDX-License-Identifier: Apache-2.0
+// Ported from ZKPassport's code (Copyright © 2026 ZKPassport, Apache-2.0) and changed for
+// Starknet. See NOTICE.
+
 //! Layout of the public inputs of zkPassport's `outer_count_N` circuits
 //! (registry-contracts `lib/Constants.sol`, `PublicInput`).
 

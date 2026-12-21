@@ -1,3 +1,7 @@
+// SPDX-License-Identifier: Apache-2.0
+// Ported from ZKPassport's code (Copyright © 2026 ZKPassport, Apache-2.0) and changed for
+// Starknet. See NOTICE.
+
 //! Public types of the credentials ledger and the packed storage records behind them.
 //!
 //! The Solidity contract keeps each policy field and each per-wallet mapping in its own slot.

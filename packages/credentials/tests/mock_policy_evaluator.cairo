@@ -1,3 +1,7 @@
+// SPDX-License-Identifier: Apache-2.0
+// Ported from ZKPassport's code (Copyright © 2026 ZKPassport, Apache-2.0) and changed for
+// Starknet. See NOTICE.
+
 //! Stand-in for zkPassport's `PolicyEvaluatorV2` in the ported tests.
 //!
 //! The Solidity test base deploys the real `PolicyEvaluatorV2` on a `MockRootVerifier`, so most

@@ -1,3 +1,7 @@
+// SPDX-License-Identifier: Apache-2.0
+// Ported from ZKPassport's code (Copyright © 2026 ZKPassport, Apache-2.0) and changed for
+// Starknet. See NOTICE.
+
 //! Port of onchain-credentials/contracts/test/mocks/MockVerifier.sol (`MockRootVerifier` and
 //! `MockVerifierHelper`), merged into one contract and cut down to the knobs the ported ledger
 //! tests use: proof validity, nullifier, bound wallet and custom data, the age predicate and the

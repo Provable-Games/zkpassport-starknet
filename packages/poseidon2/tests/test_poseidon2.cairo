@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: Apache-2.0
+
 //! Vectors from @zkpassport/poseidon2 0.6.2 and @zkpassport/utils (scripts in the PR notes);
 //! the bind vector also matches the commitment our outer_count_5 proof output in-circuit.
 

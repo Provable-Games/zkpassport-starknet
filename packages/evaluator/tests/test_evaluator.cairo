@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: Apache-2.0
+
 use snforge_std::{
     EventSpyAssertionsTrait, spy_events, start_cheat_block_timestamp_global,
     start_cheat_caller_address, start_cheat_chain_id_global, stop_cheat_caller_address,

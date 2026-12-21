@@ -1,3 +1,7 @@
+// SPDX-License-Identifier: Apache-2.0
+// Ported from ZKPassport's code (Copyright © 2026 ZKPassport, Apache-2.0) and changed for
+// Starknet. See NOTICE.
+
 //! Types shared by the registry contracts. They mirror ZKPassport's EVM registry
 //! (`IRegistryInstance.sol`, `RegistryInstance.sol`): every Solidity `bytes32` is a `u256` here,
 //! because roots are BN254 field elements and do not fit in a felt252, and every timestamp is a

@@ -1,3 +1,7 @@
+// SPDX-License-Identifier: Apache-2.0
+// Ported from ZKPassport's code (Copyright © 2026 ZKPassport, Apache-2.0) and changed for
+// Starknet. See NOTICE.
+
 //! Shared fixtures for the ported registry tests.
 //!
 //! Constants mirror registry-contracts/test/TestConstants.sol and the `keccak256("...")` values

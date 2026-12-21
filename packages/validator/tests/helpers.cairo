@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: Apache-2.0
+
 //! Fixtures: two outer_count_5 ZK proofs made from the same test passport (zkPassport's test
 //! helper, fast-mode subproofs, our outer proof), each bound to a different Starknet account
 //! with custom data "starknet:SN_SEPOLIA", domain "provable.games", scope "personhood".

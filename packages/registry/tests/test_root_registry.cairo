@@ -1,3 +1,7 @@
+// SPDX-License-Identifier: Apache-2.0
+// Ported from ZKPassport's code (Copyright © 2026 ZKPassport, Apache-2.0) and changed for
+// Starknet. See NOTICE.
+
 //! Port of registry-contracts/test/RootRegistry.t.sol (33 tests, same order and names in
 //! snake_case), followed by a few added checks against a real `RegistryInstance` (the Solidity
 //! suite only uses `MockRegistry`).
