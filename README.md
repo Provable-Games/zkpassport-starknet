@@ -145,7 +145,7 @@ evaluator already does with the verifier, would save part of that.
 ## Open
 
 - **Starknet in zkPassport's SDK.** The app needs a Starknet chain entry for `bind` and to accept a 32-byte `user_address`.
-- **Proof service hosting.** `services/prover` is built and tested, but not yet deployed. Its Docker image has not been built yet. It still has to check the bind against the wallet before proving.
+- **Proof service.** `services/prover` runs on Railway staging, and its proofs from there pass the evaluator suite. There is no production deploy yet. It still has to check the bind against the wallet before proving.
 - **Root monitor.** A daily job should compare the Starknet roots with zkPassport's Ethereum `RootRegistry`.
 - **Handoff to zkPassport.** Their oracle needs a Starknet account, and their sync job needs to call `update_root(new_root, current_root, timestamp, leaves, cid)`. They would deploy the ledger and evaluator with their admin keys.
 - **More checks.** Sanctions, face match and nationality lists need their circuits' Poseidon2 commitments (and, for sanctions, the sanctions root) checked here before a policy can use them.

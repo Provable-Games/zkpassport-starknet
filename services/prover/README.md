@@ -63,7 +63,8 @@ verifier today. Other sizes need their own Garaga verifier and key in `vk/`.
 | `PROVER_MAX_QUEUE` | 4 | |
 
 Each proof takes about 30 s on 24 cores. zkPassport runs the same job on 16 vCPU machines,
-reporting peak memory of about 9 GB for six subproofs; give the service at least 16 GB.
+reporting peak memory of about 9 GB for six subproofs. On Railway our five-subproof proofs peak at
+4.5 GB; the service is capped at 16 GB.
 
 ## Running and testing
 
@@ -74,8 +75,19 @@ PROVER_TOKEN=… npm start  # needs bb and noir-execute on PATH
 npm run prove-file -- request.json result.json   # one request, no server
 ```
 
-`Dockerfile` builds an image with bb 6.0.0 and noir-execute 1.0.0. It has not been built yet,
-because there is no Docker in the dev container.
+`Dockerfile` builds an image with bb 6.0.0 and noir-execute 1.0.0. Railway
+builds it.
+
+**Staging** runs on Railway: project `zkpassport-starknet-prover`, environment `staging`, service
+`prover`, https://prover-staging.up.railway.app. `PROVER_TOKEN` lives only in Railway. It is not
+connected to GitHub, so deploy from a clean checkout:
+
+```sh
+railway up services/prover --path-as-root --project <id> --environment staging --service prover
+```
+
+It sleeps when unused. The first proof after a start takes about 65 s, because bb downloads its
+setup file (CRS); later ones take about 30 s. `HARDWARE_CONCURRENCY` caps bb's threads.
 
 **End to end.** `scripts/e2e.ts` proves three requests and runs the evaluator's whole snforge
 suite on the results in a scratch copy of the repository. The requests come from
