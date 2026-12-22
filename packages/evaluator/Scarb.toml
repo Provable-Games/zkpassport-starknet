@@ -1,0 +1,36 @@
+[package]
+name = "zkpassport_evaluator"
+version.workspace = true
+edition.workspace = true
+cairo-version.workspace = true
+license.workspace = true
+
+[dependencies]
+starknet.workspace = true
+zkpassport_registry = { path = "../registry" }
+zkpassport_poseidon2 = { path = "../poseidon2" }
+zkpassport_credentials = { path = "../credentials" }
+
+[dev-dependencies]
+zkpassport_verifier_outer5 = { path = "../verifier_outer5" }
+garaga = { git = "https://github.com/keep-starknet-strange/garaga.git", tag = "v2.0.0" }
+snforge_std.workspace = true
+assert_macros.workspace = true
+
+[lib]
+
+[[target.starknet-contract]]
+sierra = true
+casm = true
+
+[target-defaults.test]
+build-external-contracts = [
+    "zkpassport_registry::*",
+    "zkpassport_credentials::*",
+    "zkpassport_verifier_outer5::*",
+    "garaga::universal_ecip::UniversalECIP",
+]
+
+[tool]
+fmt.workspace = true
+snforge.workspace = true

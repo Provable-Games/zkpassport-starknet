@@ -1,0 +1,25 @@
+[workspace]
+members = ["packages/*"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024_07"
+cairo-version = "2.22.0"
+license = "Apache-2.0"
+
+[workspace.dependencies]
+starknet = "2.22.0"
+snforge_std = "0.65.0"
+assert_macros = "2.22.0"
+
+[workspace.tool.fmt]
+sort-module-level-items = true
+max-line-length = 100
+
+[workspace.tool.snforge]
+exit_first = false
+
+# Garaga's generated verifiers are built with these settings.
+[cairo]
+sierra-replace-ids = false
+inlining-strategy = 50

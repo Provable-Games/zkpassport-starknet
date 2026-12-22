@@ -1,0 +1,25 @@
+{
+  "now": 1797891023,
+  "oprfPkHash": "0x134efcd147c7dbe84d675540fee7819b205e6f27ead776fac8a01a4f82dc5cbb",
+  "ageCommitment": "0x2ccd6b1a6a0758a11ad3531939e69db3e11adbe90131cb38b69df90d55887d83",
+  "cases": {
+    "acct0": {
+      "addr": "0x04a1b2c3d4e5f60718293a4b5c6d7e8f90a1b2c3d4e5f60718293a4b5c6d7e8f",
+      "chain": "SN_SEPOLIA",
+      "custom": "",
+      "bindCommitment": "0x1d2fc5a5b65a4ceac9ac635d713b0ce83cf31c70f7d673f04012f7218a4baaf5"
+    },
+    "acct1": {
+      "addr": "0x0222222222222222222222222222222222222222222222222222222222222222",
+      "chain": "SN_SEPOLIA",
+      "custom": "provable.games",
+      "bindCommitment": "0x2a56235c6cffe5c18bb9e47f95d2d266cac827aaba3fb07222a8617ada4e6a13"
+    },
+    "acct0_mainnet": {
+      "addr": "0x04a1b2c3d4e5f60718293a4b5c6d7e8f90a1b2c3d4e5f60718293a4b5c6d7e8f",
+      "chain": "SN_MAIN",
+      "custom": "",
+      "bindCommitment": "0x1310fd74f4657bd0e88817aac38bed736c905eb1453df3d0583b4bd39069fd73"
+    }
+  }
+}
