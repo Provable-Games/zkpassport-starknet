@@ -1,0 +1,97 @@
+diff --git a/packages/zkpassport-utils/src/circuits/bind.ts b/packages/zkpassport-utils/src/circuits/bind.ts
+index 01bdc64..dc1c72f 100644
+--- a/packages/zkpassport-utils/src/circuits/bind.ts
++++ b/packages/zkpassport-utils/src/circuits/bind.ts
+@@ -1,5 +1,7 @@
+ import {
+   getIdFromChain,
++  isStarknetChain,
++  STARKNET_CHAINS,
+   leftPadArrayWithZeros,
+   numberToBytesBE,
+   packBeBytesIntoField,
+@@ -37,7 +39,9 @@ export function formatBoundData(boundData: BoundData): number[] {
+     ]
+   }
+   if (boundData.chain) {
+-    const chainId = getIdFromChain(boundData.chain)
++    const chainId = isStarknetChain(boundData.chain)
++      ? STARKNET_CHAINS[boundData.chain].chainId
++      : getIdFromChain(boundData.chain)
+     const chainIdBytes = Binary.fromHex(chainId.toString(16)).toNumberArray()
+     data = [...data, BoundDataIdentifier.CHAIN_ID, ...[0, chainIdBytes.length], ...chainIdBytes]
+   }
+diff --git a/packages/zkpassport-utils/src/types/index.ts b/packages/zkpassport-utils/src/types/index.ts
+index b3f5aed..330f63d 100644
+--- a/packages/zkpassport-utils/src/types/index.ts
++++ b/packages/zkpassport-utils/src/types/index.ts
+@@ -335,9 +335,11 @@ export type SupportedChain =
+   | "base"
+   | "robinhood"
+   | "aztec"
++  | "starknet"
+   // Testnets
+   | "ethereum_sepolia"
+   | "aztec_testnet"
++  | "starknet_sepolia"
+   | "local"
+ 
+ export type BoundData = {
+diff --git a/packages/zkpassport-utils/src/utils.ts b/packages/zkpassport-utils/src/utils.ts
+index 1e010be..43eff8c 100644
+--- a/packages/zkpassport-utils/src/utils.ts
++++ b/packages/zkpassport-utils/src/utils.ts
+@@ -260,8 +260,23 @@ export function stringToAsciiStringArray(str: string): string[] {
+   return asciiStringArray.map((b) => `0x${b.toString(16)}`)
+ }
+ 
++/**
++ * Starknet chain IDs are short strings ("SN_MAIN" as big-endian ASCII), too large for a JS number.
++ * Their registry roots are read from the EVM chain in `registryChain`.
++ */
++export const STARKNET_CHAINS = {
++  starknet: { chainId: 0x534e5f4d41494en, registryChain: "ethereum" },
++  starknet_sepolia: { chainId: 0x534e5f5345504f4c4941n, registryChain: "ethereum_sepolia" },
++} as const
++
++type StarknetChain = keyof typeof STARKNET_CHAINS
++
++export function isStarknetChain(chain: SupportedChain): chain is StarknetChain {
++  return chain in STARKNET_CHAINS
++}
++
+ /** The ID each supported chain is bound to a proof by */
+-export const CHAIN_IDS: Record<SupportedChain, number> = {
++export const CHAIN_IDS: Record<Exclude<SupportedChain, StarknetChain>, number> = {
+   // Mainnets
+   ethereum: 1,
+   base: 8453,
+@@ -276,7 +291,7 @@ export const CHAIN_IDS: Record<SupportedChain, number> = {
+ }
+ 
+ export function getIdFromChain(chain: SupportedChain): number {
+-  if (!CHAIN_IDS[chain]) {
++  if (isStarknetChain(chain) || !CHAIN_IDS[chain]) {
+     throw new Error(`Unsupported chain: ${chain}`)
+   }
+   return CHAIN_IDS[chain]
+@@ -284,7 +299,7 @@ export function getIdFromChain(chain: SupportedChain): number {
+ 
+ export function getChainFromId(chainId: number): SupportedChain {
+   for (const chain in CHAIN_IDS) {
+-    if (CHAIN_IDS[chain as SupportedChain] === chainId) {
++    if (CHAIN_IDS[chain as keyof typeof CHAIN_IDS] === chainId) {
+       return chain as SupportedChain
+     }
+   }
+@@ -298,7 +313,9 @@ export function getChainFromId(chainId: number): SupportedChain {
+  * @returns The bound chain, else Ethereum Sepolia in dev mode and Ethereum otherwise
+  */
+ export function getChainFromQuery(query: Query, devMode: boolean): SupportedChain {
+-  return query.bind?.chain ?? (devMode ? "ethereum_sepolia" : "ethereum")
++  const chain = query.bind?.chain
++  if (chain && isStarknetChain(chain)) return STARKNET_CHAINS[chain].registryChain
++  return chain ?? (devMode ? "ethereum_sepolia" : "ethereum")
+ }
+ 
+ export function getChainDisplayName(chain: SupportedChain): string {

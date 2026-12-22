@@ -1,8 +1,9 @@
 // SPDX-License-Identifier: Apache-2.0
 
+import { checkBind, parseBind, type Bind } from "./bind.js"
 import { buildProofData, splitFields, verifierCalldata } from "./calldata.js"
 import type { CircuitSource } from "./circuits.js"
-import { BadRequest, buildOuterJob } from "./outer.js"
+import { buildOuterJob, checkSubproofs, type Subproofs } from "./outer.js"
 import { proveOuter, type Tools } from "./prove.js"
 
 export type ProveRequest = {
@@ -10,9 +11,14 @@ export type ProveRequest = {
   proofs: unknown
   /** The Starknet wallet the bind subproof committed to (hex). */
   wallet: unknown
+  /** The Starknet chain the bind subproof committed to: SN_MAIN or SN_SEPOLIA. */
+  chain: unknown
   /** The custom data the bind subproof committed to, if any. */
   customData?: unknown
 }
+
+/** A request whose bind matches its wallet, chain and custom data, ready to prove. */
+export type CheckedRequest = { subproofs: Subproofs; bind: Bind }
 
 export type ProveResult = {
   outerCircuit: string
@@ -34,23 +40,21 @@ export class Prover {
     return [...this.keys.keys()].sort()
   }
 
-  async prove(req: ProveRequest): Promise<ProveResult> {
+  /** Everything that can be refused without proving. Throws `BadRequest`. */
+  async check(req: ProveRequest): Promise<CheckedRequest> {
+    const bind = parseBind(req)
+    const subproofs = checkSubproofs(req.proofs, new Set(this.keys.keys()))
+    await checkBind(subproofs.disclosures, bind)
+    return { subproofs, bind }
+  }
+
+  async prove({ subproofs, bind }: CheckedRequest): Promise<ProveResult> {
     const start = Date.now()
-    if (typeof req.wallet !== "string" || !/^0x[0-9a-fA-F]{1,64}$/.test(req.wallet)) {
-      throw new BadRequest("wallet must be a 0x-prefixed hex address")
-    }
-    if (BigInt(req.wallet) === 0n || BigInt(req.wallet) >= 1n << 251n) {
-      throw new BadRequest("wallet is not a Starknet address")
-    }
-    const customData = req.customData ?? ""
-    if (typeof customData !== "string" || Buffer.byteLength(customData) > 1000) {
-      throw new BadRequest("customData must be a string of at most 1000 bytes")
-    }
-    const job = await buildOuterJob(req.proofs, this.source, new Set(this.keys.keys()))
+    const job = await buildOuterJob(subproofs, this.source)
     const vk = this.keys.get(job.name)!
     const outer = await proveOuter(job, vk, this.tools)
     const calldata = await verifierCalldata(outer.proof, outer.publicInputs, vk)
-    const proofData = buildProofData(outerCount(job.name), calldata, req.wallet, customData)
+    const proofData = buildProofData(outerCount(job.name), calldata, bind.wallet, bind.customData)
     return {
       outerCircuit: job.name,
       publicInputs: splitFields(outer.publicInputs),

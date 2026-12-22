@@ -8,7 +8,7 @@ import { BadRequest } from "./outer.js"
 import { Prover, Queue, type ProveRequest } from "./prover.js"
 
 /**
- * POST /prove   {proofs, wallet, customData?} -> {outerCircuit, publicInputs, proofData, timings}
+ * POST /prove   {proofs, wallet, chain, customData?} -> {outerCircuit, publicInputs, proofData, timings}
  * GET  /health  -> {ok, outerCircuits, queue}
  *
  * The service holds no secrets that matter to the chain: it can fail to make a proof, but it
@@ -45,7 +45,10 @@ export function createServer(config: Config, prover: Prover): http.Server {
       } catch {
         return send(400, { error: "Body is not JSON" })
       }
-      const job = queue.run(() => prover.prove(parsed))
+      if (typeof parsed !== "object" || parsed === null) return send(400, { error: "Body is not an object" })
+      // Checked before queueing, so a bad request is refused at once instead of after its turn.
+      const checked = await prover.check(parsed)
+      const job = queue.run(() => prover.prove(checked))
       if (!job) return send(503, { error: "Busy, try again shortly" })
       const result = await job
       console.log(JSON.stringify({ event: "proof_generated", ...result.timings, circuit: result.outerCircuit }))

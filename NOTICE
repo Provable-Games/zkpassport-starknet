@@ -25,6 +25,8 @@ TypeScript into Cairo, with the changes needed to run on Starknet:
                          from @zkpassport/utils (bound-data format and bind
                          commitment)
   scripts/fixtures       from the fixture scripts in zkpassport/circuits
+  services/prover/scripts/sdk-e2e/starknet-chain.patch
+                         a change to @zkpassport/utils, for tests
 
 The main changes: Solidity and TypeScript rewritten in Cairo; proofs checked by
 a Garaga verifier instead of the EVM RootVerifier; storage packed differently;

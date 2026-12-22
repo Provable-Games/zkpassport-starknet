@@ -992,7 +992,7 @@ class FixtureGenerator {
         fs.mkdirSync(circuitsDir, { recursive: true })
         fs.writeFileSync(
           path.join(fastDir, `${name}.json`),
-          JSON.stringify({ wallet: addr, customData: custom, proofs: data.map(toProofResult) }),
+          JSON.stringify({ wallet: addr, chain, customData: custom, proofs: data.map(toProofResult) }),
         )
         const { calculateCircuitRoot } = await import("@zkpassport/utils")
         const hashes = [...new Set(data.map((s) => s.vkeyHash))]

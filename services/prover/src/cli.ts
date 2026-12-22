@@ -20,6 +20,6 @@ const prover = new Prover(
   loadVerifierKeys(config.vkDir),
   { bb: config.bbBin, noirExecute: config.noirExecuteBin },
 )
-const result = await prover.prove(JSON.parse(fs.readFileSync(input, "utf8")))
+const result = await prover.prove(await prover.check(JSON.parse(fs.readFileSync(input, "utf8"))))
 fs.writeFileSync(output, JSON.stringify(result, null, 2))
 console.log(`${result.outerCircuit}: ${result.proofData.length} felts, ${result.timings.totalMs} ms`)
