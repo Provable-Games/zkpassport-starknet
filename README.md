@@ -118,7 +118,7 @@ with its calldata (~2,950 felts), costs depending on the account that submits it
 
 | Submitting account's class | L2 gas | At 18.8 gwei-fri (2026-12-22) |
 | --- | --- | --- |
-| Sierra 1.7 or newer | ~245M (simulated) | ~4.6 STRK |
+| Sierra 1.7 or newer | ~223M (sent) | ~4.2 STRK |
 | Older, such as the most common Ready (Argent) class `0x3607…927f` | ~865M (sent) | ~16.3 STRK |
 
 Starknet prices every call under an older account by Cairo steps and builtins instead of Sierra

@@ -22,7 +22,7 @@ const { credentials, policyId } = readJson(deploymentFile)
 const heldUntil = async (wallet) =>
   (await call(credentials, "held_until", [wallet, ...u256(policyId)]))[0]
 
-// A check costs ~245M L2 gas, but ~865M when the submitting account's class is older than Sierra
+// A check costs ~223M L2 gas, but ~865M when the submitting account's class is older than Sierra
 // 1.7. sncast adds half to that, which is more than the network lets a transaction ask for.
 const limits = await gasLimits(1_200_000_000)
 
