@@ -2515,9 +2515,9 @@ pub const precomputed_lines: [G2Line<u288>; 176] = [
             limb2: 0x2eaf775dbd52f7d3,
         },
         r1a1: u288 {
-            limb0: 0x23e5594948e21db2061dca92,
-            limb1: 0xd0ffa6f6c77290531c185431,
-            limb2: 0x604c085de03afb1,
+            limb0: 0x8c5723d68502a9c8de9ac7d9,
+            limb1: 0x894fecad48f3e8b0b399bec2,
+            limb2: 0x36690ef8bf354fdb,
         },
     },
     G2Line {
@@ -2955,9 +2955,9 @@ pub const precomputed_lines: [G2Line<u288>; 176] = [
             limb2: 0x1ad0eaab0fb0bdab,
         },
         r1a1: u288 {
-            limb0: 0x1944bb6901a1af6ea9afa6fc,
-            limb1: 0x132319df135dedddf5baae67,
-            limb2: 0x52598294643a4aa,
+            limb0: 0x81b685f63dc23b85822ca443,
+            limb1: 0xcb735f9594df463b8d3c18f8,
+            limb2: 0x3589e69c277544d3,
         },
     },
     G2Line {
@@ -3974,9 +3974,9 @@ pub const precomputed_lines: [G2Line<u288>; 176] = [
     },
     G2Line {
         r0a0: u288 {
-            limb0: 0x5de7a643e301caa63b685021,
-            limb1: 0x933a277a93f708227c90f768,
-            limb2: 0x426809a902d5047,
+            limb0: 0xc65970d11f2256bd13e54d68,
+            limb1: 0x4b8a6d3115786080141261f9,
+            limb2: 0x348acf0d715ef071,
         },
         r0a1: u288 {
             limb0: 0xbb25fb66cb4bf4c7ec50bdbd,
@@ -4055,9 +4055,9 @@ pub const precomputed_lines: [G2Line<u288>; 176] = [
             limb2: 0x1f8ef034831d0132,
         },
         r1a1: u288 {
-            limb0: 0xe3a5dfb1785690dad89ad10c,
-            limb1: 0xd690b583ace24ba033dd23e0,
-            limb2: 0x405d0709e110c03,
+            limb0: 0x4c17aa3eb4771cf1b117ce53,
+            limb1: 0x8ee0fb3a2e63a3fdcb5e8e72,
+            limb2: 0x346a1ee37f42ac2d,
         },
     },
     G2Line {

@@ -13,8 +13,7 @@ on ours:
    credential, the same passport is refused for a second wallet, and a mock passport is refused
    with dev mode off. The proof's registry roots are the ones live in zkPassport's registry.
 
-**What it does not cover.** The mobile app and a real passport, a contract deployed on a network,
-and the salted unique identifier (the headless app makes unsalted ones; the evaluator's own fixtures
+**What it does not cover.** The mobile app and a real passport, and the salted unique identifier (the headless app makes unsalted ones; the evaluator's own fixtures
 use salted ones).
 
 **`starknet-chain.patch`.** zkPassport's SDK cannot name a Starknet chain yet, so the test adds
@@ -40,3 +39,16 @@ PROVER_URL=… PROVER_TOKEN=… WORK_DIR=<scratch dir> \
 ```
 
 Passed on 2026-12-22 with the prover on Railway staging and circuits 0.23.0.
+
+### Against the contracts on Starknet Sepolia
+
+The same proofs, submitted to the copy in `deployments/sepolia.json`. The SDK part needs that
+policy's scope, and the wallets must not hold its credential yet: they do since 2026-12-22, so
+change them in `phone.ts` for another run. From the repository root, with `STARKNET_RPC_URL`,
+`SNCAST_ACCOUNT` and `ETHEREUM_SEPOLIA_RPC_URL` set:
+
+```sh
+node scripts/testnet/sync-roots.mjs
+(cd <zkpassport-packages>/packages/e2e && POLICY_SCOPE=<policyId> bun scripts/phone.ts <out dir>)
+PROVER_URL=… PROVER_TOKEN=… node scripts/testnet/issue.mjs <out dir>
+```
