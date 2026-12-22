@@ -1,0 +1,28 @@
+{
+  "network": "sepolia",
+  "registry": {
+    "admin": "0x048fde8afe1f0976568b411c75d5f65a9175189514f101132bcd524a96ae8648",
+    "oracle": "0x048fde8afe1f0976568b411c75d5f65a9175189514f101132bcd524a96ae8648",
+    "guardian": "0x048fde8afe1f0976568b411c75d5f65a9175189514f101132bcd524a96ae8648"
+  },
+  "credentials": {
+    "admin": "0x048fde8afe1f0976568b411c75d5f65a9175189514f101132bcd524a96ae8648",
+    "domain": "localhost",
+    "devMode": true,
+    "uniqueIdentifierType": 0,
+    "oprfPkHash": "0x134efcd147c7dbe84d675540fee7819b205e6f27ead776fac8a01a4f82dc5cbb"
+  },
+  "policy": {
+    "salt": 1,
+    "minAge": 18,
+    "verificationMethods": [
+      1
+    ],
+    "credentialDays": 365,
+    "metadataUrl": "ipfs://policy",
+    "enforceUniqueness": true,
+    "ownerIssuable": false,
+    "ownerBannable": false,
+    "ownerEditable": false
+  }
+}

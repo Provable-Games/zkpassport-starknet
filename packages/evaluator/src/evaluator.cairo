@@ -16,7 +16,7 @@
 //!    A salted nullifier must come from zkPassport's OPRF key.
 //! 7. Its verification method is allowed, and the age commitment is present when required.
 //!
-//! The admin (zkPassport, as for their `RootVerifier`) adds verifiers for new circuit versions,
+//! The admin (on EVM, zkPassport for their `RootVerifier`) adds verifiers for new circuit versions,
 //! points at the root registry and sets the OPRF key hash. Dev mode (mock passports) and the
 //! nullifier type are fixed at deployment.
 

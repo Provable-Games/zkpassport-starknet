@@ -1,4 +1,5 @@
 {
+  "network": "sepolia",
   "classes": {
     "RegistryInstance": "0x021317975219a768d2862f826ad2e203a942a25c23e9b458d9dd168ff4a7f14c",
     "RootRegistry": "0x01ff45ad4ea376c12dd71e6dd92d4e800750f78543541a3093793df48ad7aaff",
@@ -9,12 +10,9 @@
   },
   "rootRegistry": "0x06c24b3db9176095419a93d609e5654c683ddccaf1faeb15b4800cbac4b76a36",
   "certificateRegistry": "0x048172aef82fee7916825d510fa0e4deb121ec438c0825e5346b93b3f281ad87",
-  "certificateRegistryAdded": "0x00f40d6912d37dfadec67f72bac4f624ee3d6b9d0c566ad21ddf328fb01d1106",
   "circuitRegistry": "0x07aad7d404d398b502fbbc7e3b635ca7f0eb3c327e6910a807a57d0341119ca5",
-  "circuitRegistryAdded": "0x0332ccfc542a08365f205d16d394747ee3b303239c09d64362b7a3e0432f43fa",
   "verifier": "0x05f18eeabfe191f675de5e5720a0140b31828acc742c3b634d93384422f40ce3",
   "evaluator": "0x05d8b0987eda7aa3afc5477f1a5b032e1277197ad00e68e59a97da120dfb0e31",
-  "verifierSet": "0x04a14c22464017a8645a6e68dd601d1bb881dfa2bf0275b5dc85c754855a99d7",
   "credentials": "0x0208211e9052224ec1ac6f0f777ac75125610a2a739ec371cc31bb378a600d01",
   "policyCreated": "0x6e26dd7f8e23763ad7982b2a550fc03df1a072dd471b347352f2eb2cb5bf506",
   "policyId": "0xa155f65f37a8e13ae85f34585d7f46b4d5c0b58e86b3eea53ac296eab93f0349"

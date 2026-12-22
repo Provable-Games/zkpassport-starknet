@@ -8,7 +8,7 @@ The phone proves the passport in pieces: the certificate, the ID data, the integ
 one proof per disclosure (age 18+, the bind to the wallet). This service wraps them in
 zkPassport's `outer_count_N` circuit as a ZK UltraHonk proof with a Keccak transcript (bb's
 `evm` target), the only flavour Garaga 2.0.0 verifies. zkPassport's own SDK makes this outer
-proof without ZK for EVM, so we make it here; zkPassport agreed to this on 2026-12-21.
+proof without ZK for EVM, so we make it here.
 
 **It holds no trust.** No passport data reaches it: only subproofs, which are ZK. It cannot
 make a proof for a passport that was not scanned, and the contract checks everything again.

@@ -45,10 +45,10 @@ Passed on 2026-12-22 with the prover on Railway staging and circuits 0.23.0.
 The same proofs, submitted to the copy in `deployments/sepolia.json`. The SDK part needs that
 policy's scope, and the wallets must not hold its credential yet: they do since 2026-12-22, so
 change them in `phone.ts` for another run. From the repository root, with `STARKNET_RPC_URL`,
-`SNCAST_ACCOUNT` and `ETHEREUM_SEPOLIA_RPC_URL` set:
+`ETHEREUM_RPC_URL` and `SNCAST_ACCOUNT` set:
 
 ```sh
-node scripts/testnet/sync-roots.mjs
+node scripts/deploy/sync-roots.mjs deployments/sepolia.json
 (cd <zkpassport-packages>/packages/e2e && POLICY_SCOPE=<policyId> bun scripts/phone.ts <out dir>)
-PROVER_URL=… PROVER_TOKEN=… node scripts/testnet/issue.mjs <out dir>
+PROVER_URL=… PROVER_TOKEN=… node scripts/testnet/issue.mjs deployments/sepolia.json <out dir>
 ```
