@@ -16,8 +16,8 @@ with mock passports. Not audited and not on mainnet. Do not use it to protect an
    policy's evaluator to judge the proof. `PolicyEvaluator` verifies it with a Garaga verifier
    and checks it against the policy, and the ledger issues a soulbound credential to the
    wallet the proof is bound to.
-4. zkPassport's daily jobs publish the certificate and circuit registry roots to our
-   `RegistryInstance` contracts using their oracle key. `RootRegistry` routes lookups to them.
+4. The registries' oracle publishes zkPassport's certificate and circuit registry roots to the
+   `RegistryInstance` contracts. `RootRegistry` routes lookups to them.
 5. Apps check the credential on the account that plays: `balance_of(account, policy_id)` is 1
    while it is live. The app binds the proof to the player's Game Account: the first wallet a
    passport is issued to is the only one it can ever hold the credential on, per policy.
@@ -86,7 +86,7 @@ methods), then refuses what this evaluator cannot check yet: sanctions, face mat
 lists, and any method other than the passport chip. A policy therefore never promises a check
 that is not made.
 
-The evaluator's admin (zkPassport, as for their `RootVerifier`) can add verifiers for new
+The evaluator's admin (on EVM, zkPassport for their `RootVerifier`) can add verifiers for new
 circuit versions, point at a new root registry and set the OPRF key hash. Dev mode and the
 nullifier type are fixed at deployment.
 
@@ -135,6 +135,11 @@ evaluator already does with the verifier, would save part of that.
 
 `packages/evaluator/tests/gas_probe.cairo` holds the benchmarks.
 
+## Deploying
+
+[docs/deploying.md](docs/deploying.md) is a guide for anyone: the registry, the credentials contracts
+or both, on Sepolia or mainnet, with who has to be trusted and what it costs.
+
 ## Test copy on Starknet Sepolia
 
 `deployments/sepolia.json` has the addresses. It accepts mock passports, one of our accounts is
@@ -145,10 +150,9 @@ On 2026-12-22 zkPassport's mock passport got a credential there for one wallet
 (`0x058979d5…890c`), through their SDK and our prover on Railway staging, and was refused for a
 second wallet with `SybilDetected`.
 
-- `scripts/testnet/deploy.mjs` deploys a copy and creates the policy, continuing where it stopped.
-- `scripts/testnet/sync-roots.mjs` copies roots published since. Run it before a test.
-- `scripts/testnet/issue.mjs` is the test above; `services/prover/scripts/sdk-e2e/README.md` says
-  how to run it.
+`deployments/sepolia.config.json` is the config it was made with. Before a test, copy the roots
+published since with `scripts/deploy/sync-roots.mjs`. `scripts/testnet/issue.mjs` is the test above;
+`services/prover/scripts/sdk-e2e/README.md` says how to run it.
 
 ## Regenerating
 
@@ -170,8 +174,7 @@ second wallet with `SybilDetected`.
 
 - **Starknet in zkPassport's SDK.** The SDK and app need Starknet's chain ids for `bind`; without them no real phone can make a proof these contracts accept. `services/prover/scripts/sdk-e2e` has the SDK change as a patch, and with it the SDK already handles a 32-byte `user_address`.
 - **Proof service.** `services/prover` runs on Railway staging, and its proofs from there pass the evaluator suite. There is no production deploy yet. It refuses a request whose wallet, chain or custom data is not what the phone bound.
-- **Root monitor.** A daily job should compare the Starknet roots with zkPassport's Ethereum `RootRegistry`.
-- **Handoff to zkPassport.** Their oracle needs a Starknet account, and their sync job needs to call `update_root(new_root, current_root, timestamp, leaves, cid)`. They would deploy the ledger and evaluator with their admin keys.
+- **Registry on Starknet.** There is no production registry yet, and it is not decided who holds its admin and oracle keys. It needs a job that publishes roots and one that checks them (`scripts/deploy/sync-roots.mjs` and `check-registry.mjs`).
 - **More checks.** Sanctions, face match and nationality lists need their circuits' Poseidon2 commitments (and, for sanctions, the sanctions root) checked here before a policy can use them.
 
 ## Licence

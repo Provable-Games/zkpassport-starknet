@@ -1,0 +1,28 @@
+{
+  "network": "sepolia",
+  "registry": {
+    "admin": "0x…",
+    "oracle": "0x…",
+    "guardian": "0x…"
+  },
+  "credentials": {
+    "admin": "0x…",
+    "domain": "example.com",
+    "devMode": false,
+    "uniqueIdentifierType": 1,
+    "oprfPkHash": "0x029ad69ef5e692aa43cd3635002a473d72b412d10741d2cba30700df1e895334"
+  },
+  "policy": {
+    "salt": 1,
+    "minAge": 18,
+    "verificationMethods": [
+      1
+    ],
+    "credentialDays": 365,
+    "metadataUrl": "https://example.com/policy.json",
+    "enforceUniqueness": true,
+    "ownerIssuable": false,
+    "ownerBannable": false,
+    "ownerEditable": false
+  }
+}
