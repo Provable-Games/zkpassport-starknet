@@ -22,8 +22,10 @@ if (!out) throw new Error("usage: bun phone.ts <out dir>")
 fs.mkdirSync(out, { recursive: true })
 
 const DOMAIN = "localhost"
-// The policy's scope: derive_policy_id(POLICY_OWNER, POLICY_SALT) in the evaluator's test helpers.
-const POLICY_SCOPE = "0x098a8547a7b24df00fee616c565fc0c05d9f36bc0e08aa0db776e3dea77018de"
+// The policy's scope: by default derive_policy_id(POLICY_OWNER, POLICY_SALT) in the evaluator's test
+// helpers. For the Sepolia deployment pass its policyId.
+const POLICY_SCOPE =
+  process.env.POLICY_SCOPE ?? "0x098a8547a7b24df00fee616c565fc0c05d9f36bc0e08aa0db776e3dea77018de"
 const WALLETS = [
   { name: "wallet_a", wallet: "0x04a1b2c3d4e5f60718293a4b5c6d7e8f90a1b2c3d4e5f60718293a4b5c6d7e8f", customData: "" },
   { name: "wallet_b", wallet: "0x0222222222222222222222222222222222222222222222222222222222222222", customData: "provable.games" },
