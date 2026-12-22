@@ -23,6 +23,7 @@ strangers from using its CPU.
 {
   "proofs": [ /* the ProofResult objects zkPassport's SDK returns in fast mode */ ],
   "wallet": "0x04a1…",          // the Game Account the bind subproof committed to
+  "chain": "SN_MAIN",            // or SN_SEPOLIA; the chain it committed to
   "customData": "provable.games" // the bind's custom data, "" if none
 }
 ```
@@ -39,7 +40,8 @@ Answer:
 ```
 
 - 400: the request is not something we can prove (wrong shape, missing subproof, mixed circuit
-  versions, or no Starknet verifier for that number of disclosures).
+  versions, or no Starknet verifier for that number of disclosures), or its bind subproof is for a
+  different wallet, chain or custom data. Checked at once, before the request queues for a proof.
 - 503: busy. One proof runs at a time (it uses every core) and at most `PROVER_MAX_QUEUE`
   wait; retry shortly.
 - 500: proving failed, for example subproofs that do not verify.
@@ -106,9 +108,6 @@ passed on 2026-12-21: 39 of 39 evaluator tests on the service's proofs.
 
 ## Not done yet
 
-- **Check the bind before proving.** The service does not yet check that `wallet` and
-  `customData` match the bind subproof. A mismatch fails on chain. Until this is added, the caller
-  should simulate `issue` before sending it.
 - **A real passport.** So far only zkPassport's mock passport has been tested. The next test is
   a real phone in `fast` mode, which also needs a Starknet chain entry in zkPassport's SDK.
 - **bb's `starknet` target.** It may verify more cheaply than Keccak. Garaga 2.0.0 does not

@@ -43,7 +43,7 @@ for (const entry of ["Scarb.toml", "Scarb.lock", ".tool-versions", "packages"]) 
 
 for (const name of ["acct0", "acct1", "acct0_mainnet"]) {
   const request = JSON.parse(fs.readFileSync(path.join(fastDir, `${name}.json`), "utf8"))
-  const result = await prover.prove(request)
+  const result = await prover.prove(await prover.check(request))
   const data = result.proofData.map(BigInt)
   const len = Number(data[1])
   // The Cairo helper rebuilds proof_data from the verifier calldata without its length prefix.

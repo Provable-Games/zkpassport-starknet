@@ -23,16 +23,21 @@ export type OuterJob = {
   inputs: ReturnType<typeof getOuterCircuitInputs>
 }
 
+export type Subproofs = {
+  /** The outer circuit that wraps them, e.g. outer_count_5 */
+  outer: string
+  version: string
+  /** Certificate, ID data and integrity, in that order */
+  base: ProofResult[]
+  disclosures: ProofResult[]
+}
+
 /**
- * Turn the subproofs zkPassport's SDK delivers in `fast` mode into the inputs of the matching
- * `outer_count_N` circuit: the three base proofs (certificate, ID data, integrity) and 1 to 10
- * disclosure proofs (age, bind, ...), all from one circuits version.
+ * Check the subproofs zkPassport's SDK delivers in `fast` mode: the three base proofs
+ * (certificate, ID data, integrity) and 1 to 10 disclosure proofs (age, bind, ...), all from one
+ * circuits version, for an outer circuit that has a Starknet verifier.
  */
-export async function buildOuterJob(
-  proofs: unknown,
-  source: CircuitSource,
-  supported: ReadonlySet<string>,
-): Promise<OuterJob> {
+export function checkSubproofs(proofs: unknown, supported: ReadonlySet<string>): Subproofs {
   const subproofs = parseSubproofs(proofs)
   const version = subproofs[0].version!
   const base = BASE_PREFIXES.map((prefix) => {
@@ -48,11 +53,16 @@ export async function buildOuterJob(
     if (p.name!.startsWith("outer")) throw new BadRequest("Send fast-mode subproofs, not an outer proof")
   }
 
-  const name = getOuterCircuitName(disclosures.length)
-  if (!supported.has(name)) {
-    throw new BadRequest(`No Starknet verifier for ${name} (have: ${[...supported].join(", ")})`)
+  const outer = getOuterCircuitName(disclosures.length)
+  if (!supported.has(outer)) {
+    throw new BadRequest(`No Starknet verifier for ${outer} (have: ${[...supported].join(", ")})`)
   }
+  return { outer, version, base, disclosures }
+}
 
+/** Turn checked subproofs into the inputs of the matching `outer_count_N` circuit. */
+export async function buildOuterJob(subproofs: Subproofs, source: CircuitSource): Promise<OuterJob> {
+  const { outer: name, version, base, disclosures } = subproofs
   const manifest = await source.manifest(version)
   const toOuter = async (p: ProofResult) => {
     const circuit = await source.packaged(p.name!, manifest)
