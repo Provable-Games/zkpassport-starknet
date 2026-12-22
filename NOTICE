@@ -19,8 +19,6 @@ TypeScript into Cairo, with the changes needed to run on Starknet:
                          IPolicyEvaluator and their Foundry tests)
   packages/evaluator     from onchain-credentials (PolicyEvaluatorV2) and the
                          public-input layout in registry-contracts
-  packages/validator     from registry-contracts (public-input layout and scope
-                         hashing); superseded by packages/evaluator
   packages/poseidon2/src/bind.cairo
                          from @zkpassport/utils (bound-data format and bind
                          commitment)

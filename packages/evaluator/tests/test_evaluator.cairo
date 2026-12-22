@@ -1,8 +1,9 @@
 // SPDX-License-Identifier: Apache-2.0
 
 use snforge_std::{
-    EventSpyAssertionsTrait, spy_events, start_cheat_block_timestamp_global,
-    start_cheat_caller_address, start_cheat_chain_id_global, stop_cheat_caller_address,
+    ContractClassTrait, DeclareResultTrait, EventSpyAssertionsTrait, declare, spy_events,
+    start_cheat_block_timestamp_global, start_cheat_caller_address, start_cheat_chain_id_global,
+    stop_cheat_caller_address,
 };
 use zkpassport_credentials::credentials::ZKPassportCredentials;
 use zkpassport_credentials::interfaces::{
@@ -12,10 +13,13 @@ use zkpassport_evaluator::evaluator::PolicyEvaluator::{
     IPolicyEvaluatorAdminDispatcherTrait, IPolicyEvaluatorAdminSafeDispatcher,
     IPolicyEvaluatorAdminSafeDispatcherTrait,
 };
+use zkpassport_registry::interfaces::{
+    IRegistryInstanceDispatcherTrait, IRootRegistryDispatcherTrait,
+};
 use crate::helpers::{
     ACCOUNT_0, ACCOUNT_1, DAY, NULLIFIER, ONE_YEAR, POLICY_ID, Setup, addr, admin, calldata,
     create_policy, create_policy_with, defaults, deploy, issue, our_requirements, proof_data,
-    proof_data_with, proof_date,
+    proof_data_with, proof_date, public_inputs, publish_root,
 };
 
 /// Submits as a relayer and returns the first felt of the panic, or 0 if it succeeded.
@@ -203,6 +207,34 @@ fn unknown_certificate_root_is_refused() {
     assert_eq!(try_issue(s, POLICY_ID, proof_data('acct0')), 'Invalid certificate root');
 }
 
+#[test]
+fn superseded_certificate_root_is_accepted_within_the_window() {
+    let s = crate::helpers::setup();
+    // A newer root, published after the proof's: the proof's root was retired less than a day
+    // (the window) before the proof date.
+    publish_root(s.cert_instance, 0xabc, proof_date() - 3000);
+    assert_eq!(try_issue(s, POLICY_ID, proof_data('acct0')), 0);
+}
+
+#[test]
+fn revoked_circuit_root_is_refused() {
+    let s = crate::helpers::setup();
+    let root = *public_inputs(calldata('acct0')).at(1);
+    start_cheat_caller_address(s.circuit_instance.contract_address, admin());
+    s.circuit_instance.set_revocation_status(root, true);
+    stop_cheat_caller_address(s.circuit_instance.contract_address);
+    assert_eq!(try_issue(s, POLICY_ID, proof_data('acct0')), 'Invalid circuit root');
+}
+
+#[test]
+fn paused_root_registry_refuses_proofs() {
+    let s = crate::helpers::setup();
+    start_cheat_caller_address(s.root_registry.contract_address, admin());
+    s.root_registry.pause();
+    stop_cheat_caller_address(s.root_registry.contract_address);
+    assert_eq!(try_issue(s, POLICY_ID, proof_data('acct0')), 'Invalid certificate root');
+}
+
 // ---- Requirements ----
 
 #[test]
@@ -250,6 +282,14 @@ fn salted_nullifier_needs_the_oprf_key() {
     s.admin.set_oprf_pk_hash(0x1234);
     stop_cheat_caller_address(s.evaluator);
     assert_eq!(try_issue(s, POLICY_ID, proof_data('acct0')), 'Invalid OPRF key');
+}
+
+#[test]
+fn mock_nullifier_type_cannot_be_configured() {
+    let class = declare("PolicyEvaluator").unwrap().contract_class();
+    // admin, root registry, dev mode, NON_SALTED_MOCK, OPRF key hash (low, high)
+    let e = class.deploy(@array!['admin', 'registry', 1, 2, 0, 0]).unwrap_err();
+    assert_eq!(*e.at(0), 'Type must be salted or not');
 }
 
 // ---- Proof data ----
@@ -300,11 +340,22 @@ fn only_admin_sets_verifiers() {
     start_cheat_caller_address(s.evaluator, addr('mallory'));
     let e: Array<felt252> = safe.set_verifier(5, addr('fake')).unwrap_err();
     assert_eq!(*e.at(0), 'Caller is not admin');
+    let e: Array<felt252> = safe.set_root_registry(addr('fake')).unwrap_err();
+    assert_eq!(*e.at(0), 'Caller is not admin');
     let e: Array<felt252> = safe.set_oprf_pk_hash(1).unwrap_err();
     assert_eq!(*e.at(0), 'Caller is not admin');
     let e: Array<felt252> = safe.transfer_admin(addr('mallory')).unwrap_err();
     assert_eq!(*e.at(0), 'Caller is not admin');
     stop_cheat_caller_address(s.evaluator);
+}
+
+#[test]
+fn admin_can_be_transferred() {
+    let s = crate::helpers::setup();
+    start_cheat_caller_address(s.evaluator, admin());
+    s.admin.transfer_admin(addr('new admin'));
+    stop_cheat_caller_address(s.evaluator);
+    assert_eq!(s.admin.admin(), addr('new admin'));
 }
 
 #[test]

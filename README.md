@@ -31,7 +31,6 @@ with mock passports. Not audited and not on mainnet. Do not use it to protect an
 | `packages/evaluator` | `PolicyEvaluator`: zkPassport's `PolicyEvaluatorV2` with a Garaga verifier in place of their `RootVerifier`. Tested end to end on real proofs. |
 | `packages/poseidon2` | Poseidon2 over BN254 (Noir's `Poseidon2::hash`), written as one `core::circuit` arithmetic circuit, plus zkPassport's `bind` commitment and bound-data format. |
 | `packages/verifier_outer5` | Garaga 2.0.0 verifier for zkPassport's `outer_count_5` (ZK). Generated code, with four constants rewritten so that Starknet accepts it (see Regenerating). |
-| `packages/validator` | `PersonhoodValidator`, the first, single-contract design. Superseded by the ledger and evaluator; kept for its tests until the new design is reviewed. |
 | `services/prover` | The proof service (TypeScript): fast-mode subproofs in, `proof_data` out, ~30 s per proof on 24 cores. Its proofs pass the evaluator's full suite, including with circuits read from zkPassport's live registry. See its README. |
 
 ## Settings
@@ -109,7 +108,7 @@ directly.
 | `issue`, valid outer_count_5 proof, every check, credential minted | ~207M |
 | `evaluate` called directly (no ledger) | ~200M |
 | Garaga verifier execution (inside that) | ~184M |
-| Two root checks (4 cross-contract calls, ~1.4M each) | ~5.6M |
+| Two root checks (4 cross-contract calls) | ~0.9M |
 | Bind commitment with address and chain (2 Poseidon2 permutations from a precomputed midstate) | ~2.3M |
 | Age commitment (one Poseidon2 hash) | ~1.9M |
 
@@ -127,10 +126,8 @@ it from an account with a new class. From an old one, a wallet that adds half to
 asks for more than the 1.21B gas a transaction may have, and is refused. The cost is paid once a
 year per person and does not grow with the number of holders.
 
-The first design, a single `PersonhoodValidator`, cost ~196M. Called directly, the evaluator
-costs ~200M: the extra is the age check (~1.9M) and its typed entry point copying the ~2,950
-proof felts. The ledger adds ~7M for handing the proof on through a typed interface (another
-copy), minting the credential and recording the nullifier. Passing the proof through raw, as the
+The ledger adds ~7M for handing the proof on through a typed interface (which copies its ~2,950
+felts), minting the credential and recording the nullifier. Passing the proof through raw, as the
 evaluator already does with the verifier, would save part of that.
 
 `packages/evaluator/tests/gas_probe.cairo` holds the benchmarks.
@@ -158,7 +155,7 @@ published since with `scripts/deploy/sync-roots.mjs`. `scripts/testnet/issue.mjs
 
 - **Poseidon2 permutation:** `python3 scripts/poseidon2/gen_permutation.py`, using the constants in `scripts/poseidon2/constants.json` (from `@zkpassport/poseidon2` 0.6.2). `vectors.mjs` and `midstate.mjs` recompute the test vectors and the short-bind midstate. Run them from a zkpassport/circuits checkout with `node_modules`; the deep import paths need to point into `node_modules`.
 - **Verifier:** compile `outer_count_5` from zkpassport/circuits (ca9d356) with nargo 1.0.0, write its VK with bb 6.0.0 (`-t evm`), then run `garaga gen --system ultra_keccak_zk_honk` (Garaga 2.0.0). Its VK hash equals the manifest's `outer_count_5` entry (`0x2a60f8b2…ac96`). Each `outer_count_N` needs its own verifier. Then run `python3 scripts/verifier/declarable.py fix` on its `honk_verifier_constants.cairo`: since 2026-12-03 Starknet refuses the class otherwise ("The compiled class exceeds a supported limit"), because it reads some of the constant data as an instruction. The script adds a multiple of the field's prime to those constants, so the maths is unchanged. `declarable.py check` runs the network's check on compiled classes.
-- **Fixtures:** `scripts/fixtures/policy-age-bind.ts` is a variant of zkPassport's `generate-fixtures.ts`. Run it inside zkpassport/circuits with `compare_age`, `bind`, the three base circuits and `outer_count_5` compiled. It makes three outer proofs from one test passport (two wallets on Sepolia, one on mainnet) with a salted nullifier from zkPassport's mock OPRF key. `garaga calldata --format snforge` then gives `packages/evaluator/tests/fixtures/*.txt`. With `FAST_ONLY=1` it skips the outer proofs and writes the subproofs as `fast`-mode requests for `services/prover` (see its README). `outer5-two-accounts.ts` made the validator's fixtures.
+- **Fixtures:** `scripts/fixtures/policy-age-bind.ts` is a variant of zkPassport's `generate-fixtures.ts`. Run it inside zkpassport/circuits with `compare_age`, `bind`, the three base circuits and `outer_count_5` compiled. It makes three outer proofs from one test passport (two wallets on Sepolia, one on mainnet) with a salted nullifier from zkPassport's mock OPRF key. `garaga calldata --format snforge` then gives `packages/evaluator/tests/fixtures/*.txt`. With `FAST_ONLY=1` it skips the outer proofs and writes the subproofs as `fast`-mode requests for `services/prover` (see its README).
 
 ## Known differences from the Solidity
 

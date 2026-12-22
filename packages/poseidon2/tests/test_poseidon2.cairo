@@ -3,7 +3,7 @@
 //! Vectors from @zkpassport/poseidon2 0.6.2 and @zkpassport/utils (scripts in the PR notes);
 //! the bind vector also matches the commitment our outer_count_5 proof output in-circuit.
 
-use zkpassport_poseidon2::bind::{bind_commitment, bind_commitment_full, format_bound_data};
+use zkpassport_poseidon2::bind::{bind_commitment, bind_commitment_full, format_starknet_bound_data};
 use zkpassport_poseidon2::hash;
 
 #[test]
@@ -63,22 +63,72 @@ fn bind_commitment_matches_circuit_output() {
 }
 
 #[test]
-fn format_bound_data_starknet_address() {
-    let data = format_bound_data(
-        0x0777777777777777777777777777777777777777777777777777777777777777, array![].span(),
+fn bound_data_layout() {
+    let data = format_starknet_bound_data(
+        0x0777777777777777777777777777777777777777777777777777777777777777, 'SN_MAIN', @"hi",
     );
     let expected: Array<u8> = array![
-        1, 0, 32, 7, 119, 119, 119, 119, 119, 119, 119, 119, 119, 119, 119, 119, 119, 119, 119, 119,
-        119, 119, 119, 119, 119, 119, 119, 119, 119, 119, 119, 119, 119, 119, 119
+        1,
+        0,
+        32,
+        7,
+        119,
+        119,
+        119,
+        119,
+        119,
+        119,
+        119,
+        119,
+        119,
+        119,
+        119,
+        119,
+        119,
+        119,
+        119,
+        119,
+        119,
+        119,
+        119,
+        119,
+        119,
+        119,
+        119,
+        119,
+        119,
+        119,
+        119,
+        119,
+        119,
+        119,
+        119, // address
+        2,
+        0,
+        7,
+        83,
+        78,
+        95,
+        77,
+        65,
+        73,
+        78, // chain
+        3,
+        0,
+        2,
+        104,
+        105 // custom data
     ];
     assert_eq!(data, expected);
 }
 
+/// `formatBoundData({ user_address })` for a Starknet address, without a chain.
 #[test]
 fn bind_commitment_starknet_address() {
-    let data = format_bound_data(
-        0x0777777777777777777777777777777777777777777777777777777777777777, array![].span(),
-    );
+    let data: Array<u8> = array![
+        1, 0, 32, 7, 119, 119, 119, 119, 119, 119, 119, 119, 119, 119, 119, 119, 119, 119, 119, 119,
+        119, 119, 119, 119, 119, 119, 119, 119, 119, 119, 119, 119, 119, 119, 119
+    ];
     assert_eq!(
         bind_commitment(data.span()),
         0x1f1548e402578973cfc4f8d4a2116735205960028e1e8b51b927de420ddf0fc5
@@ -86,9 +136,9 @@ fn bind_commitment_starknet_address() {
 }
 
 #[test]
-fn format_bound_data_keeps_leading_zero_bytes() {
-    let data = format_bound_data(0x1234, array![].span());
-    assert_eq!(data.len(), 35);
+fn bound_data_keeps_leading_zero_bytes_of_the_address() {
+    let data = format_starknet_bound_data(0x1234, 'SN_MAIN', @"");
+    assert_eq!(data.len(), 45);
     assert_eq!(*data.at(3), 0);
     assert_eq!(*data.at(33), 0x12);
     assert_eq!(*data.at(34), 0x34);

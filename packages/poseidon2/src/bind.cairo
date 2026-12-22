@@ -104,24 +104,6 @@ fn pack_be(data: Span<u8>, start: usize, end: usize) -> u256 {
     out
 }
 
-/// `formatBoundData({ user_address })` for a Starknet address written as 32 bytes big-endian
-/// (64 hex digits, leading zeros kept), optionally followed by `custom_data` (UTF-8 bytes).
-pub fn format_bound_data(user_address: felt252, custom_data: Span<u8>) -> Array<u8> {
-    let mut out: Array<u8> = array![TAG_USER_ADDRESS, 0, 32];
-    let addr: u256 = user_address.into();
-    append_u128_be(ref out, addr.high);
-    append_u128_be(ref out, addr.low);
-    if custom_data.len() > 0 {
-        let len = custom_data.len();
-        assert(len < 0x10000, 'Custom data too long');
-        out.append(TAG_CUSTOM_DATA);
-        out.append((len / 256).try_into().unwrap());
-        out.append((len % 256).try_into().unwrap());
-        out.append_span(custom_data);
-    }
-    out
-}
-
 /// `formatBoundData({ user_address, chain, custom_data })` for Starknet: the address as 32 bytes
 /// big-endian (tag 1), the chain id's big-endian bytes without leading zeros (tag 2, as
 /// zkPassport encodes an EVM chain id: `SN_MAIN` is 7 bytes, `SN_SEPOLIA` 10), then the custom

@@ -107,17 +107,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "zkpassport_validator"
-version = "0.1.0"
-dependencies = [
- "garaga",
- "snforge_std",
- "zkpassport_poseidon2",
- "zkpassport_registry",
- "zkpassport_verifier_outer5",
-]
-
-[[package]]
 name = "zkpassport_verifier_outer5"
 version = "0.1.0"
 dependencies = [
