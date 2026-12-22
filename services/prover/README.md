@@ -106,9 +106,14 @@ For the registry run, make the subproofs with the registry's circuits: the 0.23.
 Registry's `outer_count_5` is byte-identical to the build our verifier key comes from. Both runs
 passed on 2026-12-21: 39 of 39 evaluator tests on the service's proofs.
 
+**Through zkPassport's SDK.** `scripts/sdk-e2e` runs a whole verification: zkPassport's SDK, relay
+and headless app make the proofs, this service wraps them, and the contracts issue the credential.
+See its [README](scripts/sdk-e2e/README.md).
+
 ## Not done yet
 
 - **A real passport.** So far only zkPassport's mock passport has been tested. The next test is
-  a real phone in `fast` mode, which also needs a Starknet chain entry in zkPassport's SDK.
+  a real phone in `fast` mode, which needs Starknet's chain ids in zkPassport's SDK and app first
+  (`scripts/sdk-e2e/starknet-chain.patch` shows the SDK change).
 - **bb's `starknet` target.** It may verify more cheaply than Keccak. Garaga 2.0.0 does not
   accept it, so it is worth checking on later Garaga releases.

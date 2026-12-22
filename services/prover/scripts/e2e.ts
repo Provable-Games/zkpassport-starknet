@@ -12,13 +12,11 @@
 import { execFileSync } from "node:child_process"
 import * as fs from "node:fs"
 import * as path from "node:path"
-import { fileURLToPath } from "node:url"
 import { circuitSource } from "../src/circuits.js"
 import { loadConfig, loadVerifierKeys } from "../src/config.js"
 import { Prover } from "../src/prover.js"
+import { copyEvaluator, verifierPart, writeFelts } from "./scratch-repo.js"
 
-const here = path.dirname(fileURLToPath(import.meta.url))
-const repo = path.resolve(here, "..", "..", "..")
 const fastDir = required("FAST_DIR")
 const workDir = required("WORK_DIR")
 
@@ -31,31 +29,15 @@ const prover = new Prover(source, loadVerifierKeys(config.vkDir), {
   noirExecute: config.noirExecuteBin,
 })
 
-const copy = path.join(workDir, "repo")
-fs.rmSync(copy, { recursive: true, force: true })
-fs.mkdirSync(copy, { recursive: true })
-for (const entry of ["Scarb.toml", "Scarb.lock", ".tool-versions", "packages"]) {
-  fs.cpSync(path.join(repo, entry), path.join(copy, entry), {
-    recursive: true,
-    filter: (src) => !src.includes(`${path.sep}target`) && !src.includes(".snfoundry_cache"),
-  })
-}
-
+const evaluator = copyEvaluator(workDir)
 for (const name of ["acct0", "acct1", "acct0_mainnet"]) {
   const request = JSON.parse(fs.readFileSync(path.join(fastDir, `${name}.json`), "utf8"))
   const result = await prover.prove(await prover.check(request))
-  const data = result.proofData.map(BigInt)
-  const len = Number(data[1])
-  // The Cairo helper rebuilds proof_data from the verifier calldata without its length prefix.
-  const raw = data.slice(2, 2 + len)
-  fs.writeFileSync(
-    path.join(copy, "packages", "evaluator", "tests", "fixtures", `${name}.txt`),
-    `${raw.map((f) => `0x${f.toString(16)}`).join("\n")}\n`,
-  )
+  writeFelts(path.join(evaluator, "tests", "fixtures", `${name}.txt`), verifierPart(result.proofData))
   console.log(`${name}: ${result.outerCircuit}, ${result.timings.totalMs} ms (prove ${result.timings.proveMs} ms)`)
 }
 
-execFileSync("snforge", ["test"], { cwd: path.join(copy, "packages", "evaluator"), stdio: "inherit" })
+execFileSync("snforge", ["test"], { cwd: evaluator, stdio: "inherit" })
 
 function required(name: string): string {
   const value = process.env[name]
